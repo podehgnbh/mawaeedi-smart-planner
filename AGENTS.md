@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Mawaeedi architecture
+- Public app screens support local-only use; cloud access always relies on authenticated owner-scoped RLS, so offline usage never weakens private storage.
+- Store records in account-scoped IndexedDB with timestamped tombstones; synchronize via an invoker RPC that accepts only newer updates, preventing stale devices from resurrecting deletions.
+- Expand recurring appointments with date-fns calendar arithmetic and preserve per-occurrence outcomes, so month lengths and completion history stay correct.
+- Register the generated offline app-shell worker only through the PWA guard module; messaging workers remain separate from app-shell caching.
+- Never label foreground reminders as background delivery; closed-app push requires a connected provider, server scheduling and real-device verification.

@@ -14,13 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      mawaeedi_records: {
+        Row: {
+          body: NonNullable<Json>
+          deleted: boolean
+          id: string
+          kind: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: NonNullable<Json>
+          deleted?: boolean
+          id: string
+          kind: string
+          updated_at: string
+          user_id: string
+        }
+        Update: {
+          body?: NonNullable<Json>
+          deleted?: boolean
+          id?: string
+          kind?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      sync_mawaeedi_records: { Args: { records: Json }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
